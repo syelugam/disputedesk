@@ -1,0 +1,25 @@
+{"q": "How many business days do we have to decide a debit card dispute?", "source": "02-timelines-debit-reg-e.md", "must_include": ["10 business days"]}
+{"q": "When must a debit card dispute be provisionally credited if we need more time?", "source": "02-timelines-debit-reg-e.md", "must_include": ["10 business days"]}
+{"q": "How long can we take to investigate a point-of-sale debit card dispute if we provisionally credit it?", "source": "02-timelines-debit-reg-e.md", "must_include": ["90 days"]}
+{"q": "How soon must we tell a debit cardholder about a provisional credit?", "source": "02-timelines-debit-reg-e.md", "must_include": ["2 business days"]}
+{"q": "How much of a provisional credit can be withheld for a suspected unauthorised transfer?", "source": "02-timelines-debit-reg-e.md", "must_include": ["$50"]}
+{"q": "Within how many days must a cardholder report a billing error on a credit card?", "source": "03-timelines-credit-reg-z.md", "must_include": ["60 days"]}
+{"q": "When do we have to acknowledge a credit card billing error notice?", "source": "03-timelines-credit-reg-z.md", "must_include": ["30 days"]}
+{"q": "What is the latest we can resolve a credit card billing error?", "source": "03-timelines-credit-reg-z.md", "must_include": ["90 days"]}
+{"q": "Does the cardholder have to pay the disputed amount on a credit card while we investigate?", "source": "03-timelines-credit-reg-z.md", "must_include": ["does not have to pay"]}
+{"q": "Can the AI system issue a provisional credit without a person?", "source": "04-provisional-credit.md", "must_include": ["human"]}
+{"q": "Above what amount does a provisional credit need a second approver?", "source": "04-provisional-credit.md", "must_include": ["$500"]}
+{"q": "What should we do with the card first when a cardholder reports fraud?", "source": "05-fraud-handling.md", "must_include": ["Block the card"]}
+{"q": "When does a fraud case go to the fraud team?", "source": "05-fraud-handling.md", "must_include": ["three or more"]}
+{"q": "How do we check whether a charge is really a duplicate?", "source": "06-duplicate-and-amount-errors.md", "must_include": ["3 days"]}
+{"q": "For an incorrect amount dispute, what amount is disputed?", "source": "06-duplicate-and-amount-errors.md", "must_include": ["difference"]}
+{"q": "What evidence do we need for a cancelled recurring charge?", "source": "07-consumer-disputes.md", "must_include": ["Cancellation date"]}
+{"q": "What do we ask before filing a consumer dispute?", "source": "07-consumer-disputes.md", "must_include": ["merchant"]}
+{"q": "Which details must we never ask a cardholder for?", "source": "08-customer-communication.md", "must_include": ["CVV"]}
+{"q": "Who reviews letters drafted by the AI before they are sent?", "source": "08-customer-communication.md", "must_include": ["agent"]}
+{"q": "When must a case be sent to a human instead of completed automatically?", "source": "09-escalation-and-human-review.md", "must_include": ["$500"]}
+{"q": "Which reason code do we use for a subscription charged after cancelling?", "source": "01-intake-and-classification.md", "must_include": ["13.2"]}
+{"q": "How do we tell a duplicate charge apart from a credit that was never processed?", "source": "01-intake-and-classification.md", "must_include": ["12.6"]}
+{"q": "What is the bank's policy on cryptocurrency purchases?", "source": null, "must_include": []}
+{"q": "What is the interest rate on the Northwind rewards card?", "source": null, "must_include": []}
+{"q": "Can we waive the annual fee for a cardholder who complains?", "source": null, "must_include": []}

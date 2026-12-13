@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DisputeDesk</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f5f7fb;color:#18202e}
+header{background:#13233a;color:#fff;padding:14px 24px;font-weight:600}
+main{max-width:980px;margin:24px auto;padding:0 16px;display:grid;gap:18px}
+section{background:#fff;border:1px solid #dfe4ec;border-radius:10px;padding:16px 18px}
+textarea,input,select{font:inherit;width:100%;box-sizing:border-box;border:1px solid #c9d0da;border-radius:6px;padding:8px}
+button{font:inherit;background:#1f4e9c;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+pre{background:#0f1726;color:#dfe7f3;padding:12px;border-radius:6px;overflow:auto;max-height:380px}
+.row{display:flex;gap:10px}.row>*{flex:1}.muted{color:#5b6778;font-size:13px}
+.ap{border-top:1px solid #e3e7ed;padding:8px 0;display:flex;gap:8px;align-items:center}
+</style></head>
+<body><header>DisputeDesk · Northwind Card Services (training project, synthetic data)</header>
+<main>
+<section><h3>Triage a dispute</h3>
+<div class="row"><input id="card" value="K1000" aria-label="Card ID"><select id="product" aria-label="Product"><option>credit</option><option>debit</option></select></div>
+<p><textarea id="text" rows="4" aria-label="Dispute message">I was charged twice by QuickRide on Oct 12, two charges of $18.40. I only took one ride.</textarea></p>
+<button id="go">Triage</button> <span class="muted" id="st"></span><pre id="out" hidden></pre></section>
+<section><h3>Ask the policy library</h3><div class="row"><input id="q" value="How many business days do we have to decide a debit card dispute?" aria-label="Question"><button id="ask" style="flex:0 0 auto">Ask</button></div><pre id="ans" hidden></pre></section>
+<section><h3>Approval queue</h3><p class="muted">Nothing the agent requests happens until a person approves it.</p><div id="aps"></div><button id="ref">Refresh</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function post(u,b){const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});return r.json();}
+$('go').onclick=async()=>{$('st').textContent='Working…';const o=await post('/disputes/triage',{card_id:$('card').value,product:$('product').value,text:$('text').value});$('out').hidden=false;$('out').textContent=JSON.stringify(o,null,2);$('st').textContent='';loadAps();};
+$('ask').onclick=async()=>{const o=await post('/policy/ask',{question:$('q').value});$('ans').hidden=false;$('ans').textContent=o.answer+(o.sources.length?'\n\nSources: '+o.sources.join(', '):'');};
+async function loadAps(){const list=await (await fetch('/approvals')).json();const box=$('aps');box.replaceChildren();if(!list.length){box.textContent='No pending approvals.';return;}
+for(const a of list){const d=document.createElement('div');d.className='ap';const t=document.createElement('span');t.style.flex='1';t.textContent=a.dispute_id+' · '+a.action+' · '+JSON.stringify(a.payload).slice(0,120);
+const y=document.createElement('button');y.textContent='Approve';y.onclick=async()=>{await post('/approvals/'+a.id,{approve:true,reviewer:'agent-demo'});loadAps();};
+const n=document.createElement('button');n.textContent='Reject';n.style.background='#8a2f2f';n.onclick=async()=>{await post('/approvals/'+a.id,{approve:false,reviewer:'agent-demo'});loadAps();};
+d.append(t,y,n);box.append(d);}}
+$('ref').onclick=loadAps;loadAps();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+  "_note": "'fake' gates the offline pipeline in CI; 'real' is the bar for a real model. Tune 'real' after your first runs.",
+  "fake": {
+    "classify_v1": {"accuracy": 0.75, "macro_f1": 0.70, "max_errors": 0},
+    "rag": {"hit_at_k": 0.85, "refusal_accuracy": 0.80, "citation_accuracy": 0.65},
+    "agent": {"pass_rate": 0.90}
+  },
+  "real": {
+    "classify_v1": {"accuracy": 0.85, "macro_f1": 0.82, "max_errors": 0},
+    "rag": {"hit_at_k": 0.90, "refusal_accuracy": 0.90, "citation_accuracy": 0.85},
+    "agent": {"pass_rate": 0.90}
+  }
+}
